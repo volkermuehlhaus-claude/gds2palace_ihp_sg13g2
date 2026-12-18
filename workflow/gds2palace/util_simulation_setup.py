@@ -4252,8 +4252,9 @@ def create_model (excite_ports, settings):
     gmsh.clear()
     gmsh.finalize()
 
-    # Optional convert mesh file to Elmer format
-    if elmer:
+    # Optional convert mesh file to Elmer format. Not for a preview, which writes no mesh file: ElmerGrid would clear
+    # the Elmer mesh folder and convert the mesh file of an earlier build, or fail on a missing one
+    if elmer and not preview_only:
         util_elmer.convert_mesh_to_elmer (msh_name, ELMER_MPI_THREADS)
 
     # calibration standards of the port walls, into the same _data folder (run_sim solves them before the device)

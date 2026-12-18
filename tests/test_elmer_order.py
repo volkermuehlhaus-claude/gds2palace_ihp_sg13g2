@@ -57,3 +57,13 @@ def test_order_3_runs_as_order_2_with_a_warning(tmp_path, capsys, order, recipe,
 def test_palace_keeps_order_3(tmp_path, capsys):
     create(tmp_path, 3, 'create_palace')
     assert WARNING not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('creator', ['create_elmer', 'create_palace'])
+def test_a_preview_does_not_convert_the_mesh(tmp_path, monkeypatch, creator):
+    """preview_only writes no mesh file, so ElmerGrid must not run: it would empty the Elmer mesh folder"""
+    from gds2palace import util_elmer
+    converted = []
+    monkeypatch.setattr(util_elmer, 'convert_mesh_to_elmer', lambda *args: converted.append(args))
+    create(tmp_path, 2, creator)
+    assert converted == []

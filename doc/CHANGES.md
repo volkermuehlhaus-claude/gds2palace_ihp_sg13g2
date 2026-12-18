@@ -22,6 +22,13 @@ The main new features of the last months, with the version that brought them:
 
 Each dated section below lists the new features first, then changed behaviour, then fixes.
 
+## From 18 December 2026
+
+### Fixes
+
+**Elmer: a preview no longer runs ElmerGrid**  
+With `settings['preview_only'] = True`, no mesh file is written, but ElmerGrid was still started. It emptied the Elmer mesh folder of the model and converted the mesh file of an earlier build again, or printed that the mesh file could not be opened. Now the mesh is only converted when it was made. For Elmer EM and Elmer thermal models.
+
 ## From 13 December 2026 (0.17.0)
 
 ### Breaking change
